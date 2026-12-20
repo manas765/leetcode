@@ -12,54 +12,42 @@
 class Solution {
 public:
     // Function to reverse a linked list
-    ListNode* reverseList(ListNode* head) {
-        ListNode* prev = nullptr;
-        ListNode* curr = head;
-
-        while (curr != nullptr) {
-            ListNode* next = curr->next;
-            curr->next = prev;
-            prev = curr;
-            curr = next;
-        }
-
-        return prev;
-    }
-
+   
     bool isPalindrome(ListNode* head) {
-        // Empty list or single node is always a palindrome
-        if (head == nullptr || head->next == nullptr)
+        if(head == NULL || head -> next == NULL){
             return true;
-
-        // Step 1: Find the middle of the list
-        ListNode* slow = head;
-        ListNode* fast = head;
-
-        while (fast != nullptr && fast->next != nullptr) {
-            slow = slow->next;
-            fast = fast->next->next;
         }
+        ListNode*fast = head;
+        ListNode*slow = head;
 
-        // Step 2: Skip the middle node if the length is odd
-        if (fast != nullptr) {
-            slow = slow->next;
+        while(fast != NULL && fast -> next != NULL){
+            slow = slow -> next;
+            fast = fast -> next -> next;
+
         }
+        if(fast != NULL){
+            slow = slow -> next;
+        }
+        ListNode*prev = NULL;
+        ListNode*curr = slow;
+        
+        while(curr != NULL){ 
+        ListNode*nextnode = curr -> next;
+        curr -> next = prev;
+        prev = curr;
+        curr = nextnode;
+        }
+        
+        ListNode*left = head;
+        ListNode*right = prev;
 
-        // Step 3: Reverse the second half
-        slow = reverseList(slow);
-
-        // Step 4: Compare both halves
-        fast = head;
-
-        while (slow != nullptr) {
-            if (fast->val != slow->val) {
+        while(right != NULL){
+            if(left -> val != right -> val){
                 return false;
             }
-
-            fast = fast->next;
-            slow = slow->next;
+            left = left -> next;
+            right = right -> next;
         }
-
         return true;
     }
 };
